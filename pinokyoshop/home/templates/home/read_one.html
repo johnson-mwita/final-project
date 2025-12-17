@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="row g-4">
+    <div class="col-md-5">
+      {% if book.image %}
+        <img src="{{ book.image.url }}" class="img-fluid rounded shadow" alt="{{ book.name }}">
+      {% else %}
+        <div class="border rounded p-5 text-center text-muted">No image</div>
+      {% endif %}
+    </div>
+    <div class="col-md-7">
+      <h2 class="mb-2">{{ book.name }}</h2>
+      <p class="lead">{{ book.description }}</p>
+      <div class="mb-3"><strong class="fs-5">Ksh. {{ book.price }}</strong></div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-sm btn-success add-to-cart" data-id="{{book.id}}" data-name="{{book.name|escapejs}}" data-price="{{book.price}}" data-image="{% if book.image %}{{book.image.url}}{% endif %}">Add to cart</button>
+        <a href="{% url 'myshop' %}" class="btn btn-outline-secondary btn-sm">Back to shop</a>
+        {% if request.user.is_staff %}
+        <a href="{% url 'delete' book.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this book?');">Delete</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

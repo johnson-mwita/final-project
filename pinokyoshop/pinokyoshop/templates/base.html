@@ -1,0 +1,96 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Pinokyo Shop</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="{% static 'css/site.css' %}" rel="stylesheet">
+        <style>
+            /* Dark orange navbar */
+            .navbar-dark-orange {
+                background-color: #D35400; /* dark orange */
+                box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            }
+         
+            body { padding-top: 72px; }
+            @media (max-width: 576px) { body { padding-top: 112px; } }
+        </style>
+        {% block extra_head %}{% endblock %}
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-dark-orange fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="/">Pinokyo Shop</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMain">
+                    <ul class="navbar-nav ms-auto">
+                                                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                                                <li class="nav-item"><a class="nav-link" href="/myshop/">Shop</a></li>
+                                                <li class="nav-item"><a class="nav-link" href="/admin/">Admin</a></li>
+                                                <li class="nav-item ms-3">
+                                                    <button id="cartToggle" type="button" class="btn btn-outline-light position-relative">
+                                                        Cart <span id="cart-count" class="badge bg-danger position-absolute top-0 start-100 translate-middle">0</span>
+                                                    </button>
+                                                </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main class="container mb-5">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="bg-dark text-white mt-5 pt-5 pb-4">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <h5>Pinokyo Shop</h5>
+                        <p class="small text-muted">Quality books, great prices. Visit our store or contact us for help.</p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <h6>Quick Links</h6>
+                        <ul class="list-unstyled small">
+                            <li><a href="/" class="text-white-50">Home</a></li>
+                            <li><a href="/myshop/" class="text-white-50">Shop</a></li>
+                            <li><a href="/admin/" class="text-white-50">Admin</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <h6>Contact</h6>
+                        <p class="small text-white-50 mb-1">pinokyoshop18@gmail.com</p>
+                        <p class="small text-white-50">+254 700 000 000</p>
+                    </div>
+                </div>
+                <div class="text-center small text-white-50 mt-3">&copy; Pinokyo Shop</div>
+            </div>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="{% static 'js/shop.js' %}"></script>
+        {% block extra_js %}{% endblock %}
+                <!-- Cart modal -->
+                <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Your Cart</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body" id="cart-modal-body">
+                                <p class="text-muted">Your cart is empty.</p>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                <button id="checkoutBtn" type="button" class="btn btn-primary">Checkout</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <script>document.getElementById('cartToggle')?.addEventListener('click', ()=>{var m=new bootstrap.Modal(document.getElementById('cartModal')); m.show();});</script>
+    </body>
+</html>

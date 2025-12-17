@@ -1,0 +1,1 @@
+web: gunicorn pinokyoshop.wsgi:application --log-file -
